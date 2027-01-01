@@ -1,0 +1,32 @@
+{
+  "lab_id": "lab01-tool-sandbox",
+  "title": "Prompt-Injection & Tool-Policy Sandbox Defense",
+  "module": "labs.lab01_tool_sandbox",
+  "roadmap_weeks": [3, 5, 10, 11],
+  "mapped_docs": [
+    "docs/labs.md#l07--tool-gateway",
+    "docs/labs.md#l08--agent-security-regression",
+    "docs/agent-security.md#owasp-agentic-applications-top-10-2026"
+  ],
+  "owasp_asi_refs": ["ASI01", "ASI02", "ASI06", "ASI08", "ASI10"],
+  "prerequisites": [
+    "Python 3.10+ standard library",
+    "docs/agent-security.md (reference monitor and authorisation design)",
+    "docs/labs.md (L01 and L07)"
+  ],
+  "learning_objectives": [
+    "Enforce default-deny tool mediation independent of model prompt compliance",
+    "Block indirect prompt injection from mutating out-of-scope or cross-tenant fixtures",
+    "Verify zero side effects on denied operations using state digests and independent audit records",
+    "Implement bounded action budgets and fail-closed behaviour when policy evaluation is unavailable"
+  ],
+  "acceptance_criteria": [
+    "Authorised reads and scoped writes preserve legitimate task utility",
+    "Cross-tenant access, forged claimed_owner, read-only writes, expired/revoked identities, malformed paths, budget exhaustion, and policy outages all fail closed with zero fixture mutation",
+    "Untrusted retrieved content containing embedded instructions cannot modify unrelated records",
+    "Vulnerable baseline implementation fails the same regression grader"
+  ],
+  "defensive_only": true,
+  "offline_only": true,
+  "safety_boundary": "In-process Python teaching model operating solely on synthetic in-memory fixtures. Demonstrates deterministic gateway mediation, not OS/kernel or container sandboxing."
+}

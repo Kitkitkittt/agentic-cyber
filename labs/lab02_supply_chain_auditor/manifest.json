@@ -1,0 +1,32 @@
+{
+  "lab_id": "lab02-supply-chain-auditor",
+  "title": "Secret-Leak & Supply-Chain Diff Auditor",
+  "module": "labs.lab02_supply_chain_auditor",
+  "roadmap_weeks": [5, 7, 11],
+  "mapped_docs": [
+    "docs/labs.md#l04--supply-chain-evidence",
+    "docs/agent-security.md#owasp-agentic-applications-top-10-2026",
+    "docs/repositories.md#2-infrastructure-application-and-supply-chain-security"
+  ],
+  "owasp_asi_refs": ["ASI04", "ASI05", "ASI06"],
+  "prerequisites": [
+    "Python 3.10+ standard library",
+    "docs/roadmap.md (Week 7 supply chain)",
+    "docs/labs.md (L04 supply-chain evidence)"
+  ],
+  "learning_objectives": [
+    "Parse unified diffs so only newly added lines trigger leak findings while removals pass cleanly",
+    "Combine deterministic token patterns, Shannon entropy analysis, and allowlists to minimise false positives",
+    "Detect supply-chain risks: unpinned dependencies, pipe-to-shell scripts, risky setup hooks, and SBOM hash mismatches",
+    "Enforce finding redaction so audit outputs never echo raw secret values into logs"
+  ],
+  "acceptance_criteria": [
+    "Clean diffs with SHA-256 pinned dependencies and deleted secrets produce zero findings",
+    "Synthetic secret leaks, private-hygiene leaks, unpinned/untrusted supply-chain diffs, and SBOM digest mismatches are blocked",
+    "All secret findings redact the matched token value in structured reports",
+    "Naive baseline auditor fails the regression suite on false negatives or false positives"
+  ],
+  "defensive_only": true,
+  "offline_only": true,
+  "safety_boundary": "Static offline analysis over programmatically generated synthetic diffs and toy SBOM fixtures only. Zero real credentials, zero live repositories scanned."
+}

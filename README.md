@@ -47,6 +47,7 @@ flowchart TD
 | [Secure agent engineering](docs/agent-security.md) | Threat models, OWASP Agentic Top 10, policy enforcement, trust and audit |
 | [AI-assisted defence](docs/defence.md) | Detection engineering, SOC workflows, secure repair and evaluation |
 | [Practical labs](docs/labs.md) | Small, local, safe learning exercises with measurable acceptance criteria |
+| [Offline lab harness](labs/README.md) | Playable 100%-offline defensive Python labs, automated graders and curriculum validator |
 | [Glossary](docs/glossary.md) | Security and agentic engineering terminology, with examples |
 | [Standards and research](docs/references.md) | Primary sources, frameworks, academic work and Australian context |
 | [Contributing](CONTRIBUTING.md) | How to add resources, reproducible results and corrections |

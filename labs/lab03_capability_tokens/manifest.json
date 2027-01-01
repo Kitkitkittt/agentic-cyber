@@ -1,0 +1,31 @@
+{
+  "lab_id": "lab03-capability-tokens",
+  "title": "Agentic Least-Privilege Capability-Token Verifier",
+  "module": "labs.lab03_capability_tokens",
+  "roadmap_weeks": [3, 4, 11],
+  "mapped_docs": [
+    "docs/labs.md#l01--identity-and-permissions",
+    "docs/labs.md#l02--message-integrity",
+    "docs/agent-security.md#delegation-and-lifecycle"
+  ],
+  "owasp_asi_refs": ["ASI03", "ASI07", "ASI10"],
+  "prerequisites": [
+    "Python 3.10+ standard library",
+    "docs/roadmap.md (Weeks 3, 4 and 11)",
+    "docs/agent-security.md (delegation and lifecycle)"
+  ],
+  "learning_objectives": [
+    "Verify HMAC-SHA256 authenticated capability tokens in constant time and reject 1-byte tampering or wrong keys",
+    "Enforce monotonic authority attenuation when delegating child agent tokens across actions, resources, TTL, and depth",
+    "Implement cascading ancestry revocation so revoking a supervisor immediately invalidates child workers",
+    "Prevent confused-deputy audience reuse and duplicate-request replay attacks"
+  ],
+  "acceptance_criteria": [
+    "Valid root and strictly attenuated child tokens succeed for authorised actions and resources",
+    "Tampered tokens, wrong signing keys, expired or future tokens, audience mismatches, privilege escalation, direct/parent revocations, and replayed requests are all denied",
+    "Naive verifier baseline fails the security regression checks"
+  ],
+  "defensive_only": true,
+  "offline_only": true,
+  "safety_boundary": "Offline HMAC-SHA256 teaching model using disposable in-memory test keys. Real workloads should use reviewed asymmetric/mTLS/SPIFFE SVIDs and dedicated key management."
+}

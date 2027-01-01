@@ -1,6 +1,6 @@
 # Practical labs
 
-[Home](../README.md) · [Roadmap](roadmap.md) · [Agent security](agent-security.md)
+[Home](../README.md) · [Roadmap](roadmap.md) · [Agent security](agent-security.md) · [Offline lab harness](../labs/README.md)
 
 These are proposed learning exercises, not shipped implementations or tested deployments. Each lab can be completed with ordinary Python, a disposable local environment and synthetic fixtures. No target scanning, exploit automation, real credentials, private logs or internet-exposed services are required.
 
@@ -106,3 +106,13 @@ Combine L05–L08 with a small fixed synthetic dataset. Compare deterministic tr
 ```
 
 The capstone is complete when the evidence can be checked by another learner. A polished dashboard is optional.
+
+## Executable offline labs and automated graders
+
+Three self-contained, 100%-offline Python labs under [labs/README.md](../labs/README.md) turn core concepts from L01, L02, L04, L07 and L08 into runnable exercises with automated positive/negative regression graders and deliberately vulnerable baselines:
+
+1. `lab01-tool-sandbox` — Prompt-Injection & Tool-Policy Sandbox Defense ([L07](#l07--tool-gateway), [L08](#l08--agent-security-regression))
+2. `lab02-supply-chain-auditor` — Secret-Leak & Supply-Chain Diff Auditor ([L04](#l04--supply-chain-evidence))
+3. `lab03-capability-tokens` — Agentic Least-Privilege Capability-Token Verifier ([L01](#l01--identity-and-permissions), [L02](#l02--message-integrity))
+
+Run `python3 -m labs.runner --grade-all` to execute all automated graders offline, or `python3 scripts/validate_curriculum.py --strict` to verify curriculum structure, cross-links, anchors, metadata and defensive posture.
